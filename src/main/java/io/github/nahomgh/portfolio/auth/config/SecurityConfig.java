@@ -40,7 +40,8 @@ public class SecurityConfig {
                                 "/actuator/metrics",
                                 "/swagger-ui/**",
                                 "/v3/api-docs/**",
-                                "/swagger-ui.html").permitAll()
+                                "/swagger-ui.html",
+                                "/api/v1/prices/**").permitAll()
                         .anyRequest().authenticated())
                 .authenticationProvider(authenticationProvider())
                 .addFilterBefore(new IdempotencyKeyFilter(), UsernamePasswordAuthenticationFilter.class)
