@@ -18,9 +18,10 @@ public class AssetController {
 
     @GetMapping("{assetName}")
     public ResponseEntity<Map<String, Object>> getAssetPrices(@PathVariable String assetName){
+        String assetId = priceDataService.resolveAssetSymbol(assetName);
         return ResponseEntity.ok(Map.of(
-                "asset",assetName,
-                "totalCost",priceDataService.getAssetPrice(assetName),
+                "asset",assetId,
+                "totalCost",priceDataService.getAssetPrice(assetId),
                 "currency","USD"));
     }
 }

@@ -89,14 +89,11 @@ public class PriceDataService {
                     fetchMarketData(uri,
                             new ParameterizedTypeReference<Map<String, Map<String, BigDecimal>>>() {
                             });
-            if (response.isEmpty())
+            // Expected shape: { "<assetName>": { "usd": <price> } }
+            if (response == null || response.isEmpty() || !response.containsKey(assetName))
                 throw new UnsupportedAssetException("Unsupported Asset - Please Check Spelling Or Provide Another Asset");
-            Map<String, BigDecimal> response_map = response.get(assetName);
-            if(response_map.get(assetName) == null || !response_map.containsKey("usd")){
-                logger.error("ERROR: Asset '{}' NOT Available.", assetName);
-                 throw new PriceUnavailableException("Asset Prices Not Available");
-            }
-            BigDecimal assetPrice = response_map.get("usd");
+            Map<String, BigDecimal> priceByCurrency = response.get(assetName);
+            BigDecimal assetPrice = priceByCurrency == null ? null : priceByCurrency.get("usd");
             if(assetPrice == null){
                 logger.error("ERROR: '{}' Prices NOT Available.", assetName);
                 throw new PriceUnavailableException("Asset Prices Not Available");
